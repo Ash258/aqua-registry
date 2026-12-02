@@ -3,88 +3,14 @@ packages:
   - type: github_release
     repo_owner: Keeper-Security
     repo_name: Commander
-    description: Keeper Commander is a python-based CLI and SDK interface to the Keeper Security platform. Provides administrative controls, reporting, import/export and vault management
+    description: CLI and SDK interface to the Keeper Security password manager and vault platform
+    files:
+      - name: keeper
+        src: keeper-commander/keeper-commander
     version_constraint: "false"
     version_overrides:
-      - version_constraint: Version == "v16.5.5"
+      - version_constraint: Version in ["auto", "mc-transfer-beta"] || semver("<= 18.1.9")
         no_asset: true
-      - version_constraint: Version == "auto"
-        asset: keeper_{{.OS}}.{{.Format}}
-        format: zip
-        replacements:
-          darwin: mac
-        overrides:
-          - goos: windows
-            asset: keeper-commander-{{.OS}}.{{.Format}}
-        supported_envs:
-          - darwin
-          - windows/amd64
-      - version_constraint: Version == "mc-transfer-beta"
-        asset: keeper-commander-{{.OS}}-{{.Arch}}-{{.Version}}.{{.Format}}
-        format: pkg
-        replacements:
-          darwin: mac
-        checksum:
-          type: github_release
-          asset: SHA256SUM.txt
-          algorithm: sha256
-        overrides:
-          - goos: darwin
-            replacements:
-              amd64: x86_64
-          - goos: windows
-            format: raw
-            asset: keeper-commander-{{.OS}}-{{.Version}}
-        supported_envs:
-          - darwin
-          - windows/amd64
-      - version_constraint: semver("<= 16.8.11")
-        asset: keeper-commander-{{.OS}}-{{.Version}}.{{.Format}}
-        format: pkg
-        replacements:
-          darwin: mac
-        overrides:
-          - goos: windows
-            format: raw
-            asset: keeper-commander-{{.OS}}-{{.Version}}
-        supported_envs:
-          - darwin
-          - windows/amd64
-      - version_constraint: semver("<= 16.9.20")
-        asset: keeper-commander-{{.OS}}-{{.Version}}.{{.Format}}
-        format: pkg
-        replacements:
-          darwin: mac
-        checksum:
-          type: github_release
-          asset: SHA256SUM.txt
-          algorithm: sha256
-        overrides:
-          - goos: windows
-            format: raw
-            asset: keeper-commander-{{.OS}}-{{.Version}}
-        supported_envs:
-          - darwin
-          - windows/amd64
-      - version_constraint: semver("<= 18.1.9")
-        asset: keeper-commander-{{.OS}}-{{.Arch}}-{{.Version}}.{{.Format}}
-        format: pkg
-        replacements:
-          darwin: mac
-        checksum:
-          type: github_release
-          asset: SHA256SUM.txt
-          algorithm: sha256
-        overrides:
-          - goos: darwin
-            replacements:
-              amd64: x86_64
-          - goos: windows
-            format: raw
-            asset: keeper-commander-{{.OS}}-{{.Version}}
-        supported_envs:
-          - darwin
-          - windows/amd64
       - version_constraint: "true"
         asset: keeper-commander-{{.Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
         format: tar.gz
@@ -94,7 +20,7 @@ packages:
           darwin: macos
         checksum:
           type: github_release
-          asset: SHA256SUM.txt
+          asset: SHA256SUMS
           algorithm: sha256
         overrides:
           - goos: windows
