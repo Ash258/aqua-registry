@@ -1,0 +1,12 @@
+packages:
+  - name: Keeper-Security/Commander@v18.1.12
+  - name: Keeper-Security/Commander
+    version: v18.1.9
+  - name: Keeper-Security/Commander
+    version: v16.9.20
+  - name: Keeper-Security/Commander
+    version: v16.8.11
+  - name: Keeper-Security/Commander
+    version: mc-transfer-beta
+  - name: Keeper-Security/Commander
+    version: auto
